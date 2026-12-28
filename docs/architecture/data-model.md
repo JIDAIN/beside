@@ -334,7 +334,7 @@ current schema defaults：
 
 **schema default 不等于当前 Production 每个账号的 preference。** 2026-09-22 只读核验时 Cat/Fish 的 medicine_offsets 实际均为 `[7,0]`。Reminder materializer 读取 actor 当前 preference。
 
-### 8.1a Private birthday configuration (repository migration; runtime pending)
+### 8.1a Private birthday configuration
 
 `private.life_birthday_settings`: `(couple_space_id, actor)` primary key; `birthday_mmdd` uses the month/day of a date anchored in leap year 2000 (not the actual birth year). Private schema, RLS enabled, browser roles denied; authorized server maintenance only. Actual dates are deployment data, not Git content. Ordinary Life backup/import/restore does not cover this private reminder configuration; preserve separately in authorized operations. Reminder generation semantics remain in Reminder Domain.
 
