@@ -227,3 +227,10 @@ Read-only Vercel deployment history shows latest READY production deployment `dp
 - A read-only sample of 10 confirmed existing meals (including 4 snacks) successfully rendered 10 detail strings; no personal content was logged or returned, and no actual Life records were changed.
 - This release is SQL-only. Vercel Production remains at its prior ready deployment (`dpl_4Ep5FbZpAnNmLuPXjd9PJdcqCuMz`); no new Vercel deployment was necessary or created. New GitHub documentation commits do not imply Web production deploys.
 - **Still outstanding:** real new confirmed snack and partner message recipient PushPlus acceptance/phone display. Existing user records were not modified or synthetic records inserted for smoke tests.
+
+
+## 2026-12-28 special anniversary / birthday reminder development
+
+- Forward migration `supabase/migrations/20261228124611_special_anniversary_and_partner_birthday_reminders.sql` adds fixed milestone and annual partner birthday instances via the existing materializer, and specific PushPlus message copy. Existing schedule/provider untouched.
+- Isolation smoke via PGlite passed with synthetic dates (legacy preservation, actor scope, dates/timezone, leap-year recurrence, dedupe, private permissions and message contents); PostgreSQL 17 CI smoke added. No private birthday dates committed.
+- **Production migration and private birthday data configuration pending separate authorization.** No Vercel deployment necessary for this database-only change, and no live reminder delivery verified yet.
