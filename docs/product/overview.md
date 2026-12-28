@@ -143,6 +143,8 @@ Production URL 的旧 slug 仅为兼容地址，不代表产品仍叫 Couple Bet
 
 Reminder Center 当前 route 为 /me/reminders。
 
+仓库已实现特殊相恋天数及对方生日的自动提醒扩展，待 Production migration 和私人生日配置后生效；规则、作用范围与上线状态见 Reminder Domain / Current State。
+
 ## 9. AI
 
 伴岛当前有 MCP / ChatGPT Project 与程序内置 AI 入口。
