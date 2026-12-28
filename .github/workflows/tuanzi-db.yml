@@ -10,6 +10,7 @@ on:
       - "supabase/migrations/20261106150000_together_notification_deep_links.sql"
       - "tests/db/together-notification-deep-links.sql"
       - "tests/db/tuanzi-*.sql"
+      - "supabase/migrations/20261228124611_special_anniversary_and_partner_birthday_reminders.sql"
       - ".github/workflows/tuanzi-db.yml"
   workflow_dispatch:
 permissions:
@@ -66,3 +67,8 @@ jobs:
         run: psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/20261106150000_together_notification_deep_links.sql
       - name: Verify deep-linked proposal notification and generic footer
         run: psql -X -v ON_ERROR_STOP=1 -f tests/db/together-notification-deep-links.sql
+
+      - name: Verify special anniversaries and partner birthdays in a separate disposable database
+        run: |
+          createdb special_reminder_smoke
+          psql -X -v ON_ERROR_STOP=1 -d special_reminder_smoke -f tests/db/tuanzi-special-anniversary-birthday.sql
