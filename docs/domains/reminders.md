@@ -81,9 +81,9 @@ settings RPC 要求 1～10 个 offsets，每个值 0～90 天。materializer 读
 ### Anniversary
 共享 anniversaryDate + actor notification preferences 生成提醒。provider 当前 PushPlus。
 
-**特殊日期扩展（仓库实现，Production 需授权迁移并配置生日）：** 周年仍按原有 actor offsets；整百天仅当天；第 520、999、1314 天按起始日为第 1 天计算，提前 3 天和当天分别物化双方实例（固定里程碑可超出 370 天滚动窗口）。生日按月日每年计算，只提醒另一方，提前 7 天、3 天及当天；2 月 29 日非闰年按 2 月 28 日。两类新增提醒均使用现有纪念日开关、当地时区和时间、`anniversary` source、原 delivery/dedupe 与 PushPlus 通道，文案显示具体里程碑或生日；不新增 cron。生日为私有运维配置，不开放 Web/MCP 编辑。实际生日不进入 Git。
+**特殊日期扩展（Production 已于 2026-12-28 核验）：** 周年仍按原有 actor offsets；整百天仅当天；第 520、999、1314 天按起始日为第 1 天计算，提前 3 天和当天分别物化双方实例（固定里程碑可超出 370 天滚动窗口）。生日按月日每年计算，只提醒另一方，提前 7 天、3 天及当天；2 月 29 日非闰年按 2 月 28 日。两类新增提醒均使用现有纪念日开关、当地时区和时间、`anniversary` source、原 delivery/dedupe 与 PushPlus 通道，文案显示具体里程碑或生日；不新增 cron。生日为私有运维配置，不开放 Web/MCP 编辑。实际生日不进入 Git。
 
-Forward migration: `supabase/migrations/20261228124611_special_anniversary_and_partner_birthday_reminders.sql`，通过 `tests/db/tuanzi-special-anniversary-birthday.sql` 做独立回归。生日配置变更须由授权运维核对历史推送及未发送的旧实例；不自动重发历史通知。
+Forward migration: `supabase/migrations/20261228124611_special_anniversary_and_partner_birthday_reminders.sql`（Production 已应用），通过 `tests/db/tuanzi-special-anniversary-birthday.sql` 做独立回归。生日配置变更须由授权运维核对历史推送及未发送的旧实例；不自动重发历史通知。
 
 ### Mailbox
 draft 不提醒。
