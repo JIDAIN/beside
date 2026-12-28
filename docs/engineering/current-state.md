@@ -229,8 +229,8 @@ Read-only Vercel deployment history shows latest READY production deployment `dp
 - **Still outstanding:** real new confirmed snack and partner message recipient PushPlus acceptance/phone display. Existing user records were not modified or synthetic records inserted for smoke tests.
 
 
-## 2026-12-28 special anniversary / birthday reminder development
+## 2026-12-28 special anniversary / birthday reminder release
 
 - Forward migration `supabase/migrations/20261228124611_special_anniversary_and_partner_birthday_reminders.sql` adds fixed milestone and annual partner birthday instances via the existing materializer, and specific PushPlus message copy. Existing schedule/provider untouched.
-- Isolation smoke via PGlite passed with synthetic dates (legacy preservation, actor scope, dates/timezone, leap-year recurrence, dedupe, private permissions and message contents); PostgreSQL 17 CI smoke added. No private birthday dates committed.
-- **Production migration and private birthday data configuration pending separate authorization.** No Vercel deployment necessary for this database-only change, and no live reminder delivery verified yet.
+- PGlite and PostgreSQL 17 CI smoke passed with synthetic dates (legacy preservation, actor scope, dates/timezone, leap-year recurrence, dedupe, private permissions and message contents); full CI Test/Lint/Build passed. PR #112 merged as `6ee20e12bb6c6bd8a33f2110dd8545e5474fb05d`. No private birthday dates committed.
+- Explicitly authorized Production migration applied; ledger version `20261228125222`. Private month/day configuration saved for both actors, and 18 pending reminder instances (12 milestone, 6 birthday) generated and read back. Verified recipient scope, dates, Beijing due times, actual rendered titles, both PushPlus configurations, existing active cron schedules and denial of browser-role table reads. No Vercel deployment necessary or performed. Real scheduled WeChat delivery remains to be observed; no test message sent.
